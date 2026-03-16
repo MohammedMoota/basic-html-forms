@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Stunning Glassmorphism Page</title>
+
+    <style>
+      /* 
+        1. A breathtaking FULL-SCREEN background image! 
+        This is much more beautiful than flat colors.
+      */
+      body {
+        font-family: Arial, sans-serif;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-height: 100vh;
+        margin: 0;
+
+        /* Linking the stunning image we generated */
+          background-image: url("./cool_background.png?v=1");
+        background-size: cover; /* Stretches it to fit the screen */
+        background-position: center; /* Centers it perfectly */
+
+        color: white; /* White text creates amazing contrast against dark backgrounds */
+      }
+
+      /* 
+        2. The "Glassmorphism" Effect!
+        This creates a frosted-glass window that modern apps (like iOS) use.
+        It is very easy to write but looks extremely premium.
+      */
+      .glass-box {
+        background: rgba(0, 0, 0, 0.4); /* Transparent black color */
+        backdrop-filter: blur(12px); /* This creates the magic blur! */
+        padding: 50px;
+        border-radius: 20px; /* Sleek curved corners */
+        border: 1px solid rgba(255, 255, 255, 0.2); /* A tiny shiny white edge */
+        text-align: center;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5); /* Drop shadow behind the glass */
+      }
+
+      /* 3. A beautiful glowing title text */
+      .glow-text {
+        font-size: 32px;
+        margin-bottom: 30px;
+        font-weight: bold;
+        color: #00ffcc; /* Neon Cyan */
+        text-shadow: 0 0 15px rgba(0, 255, 204, 0.7); /* The neon glow */
+        letter-spacing: 2px;
+      }
+
+      /* Simple elegant paragraph text */
+      p {
+        font-size: 20px;
+        margin: 10px 0;
+        letter-spacing: 1px;
+      }
+
+      /* 
+        4. Grouping the picture and the input box side-by-side using "flex"
+      */
+      .input-group {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 15px; /* Creates perfect spacing between the icon and the box */
+        margin-top: 35px;
+        margin-bottom: 25px;
+      }
+
+      /* The Magical Picture/Icon */
+      .icon {
+        width: 50px;
+        height: 50px;
+      }
+
+      /* 
+        5. A sleek dark glowing input box 
+      */
+      input {
+        background: rgba(255, 255, 255, 0.1); /* Slightly transparent */
+        border: 2px solid rgba(255, 255, 255, 0.3);
+        padding: 12px 20px;
+        font-size: 18px;
+        color: white; /* White text inside the box */
+        border-radius: 10px;
+        width: 250px;
+        outline: none; /* Removes the ugly default browser click-ring */
+      }
+
+      /* Make the placeholder text readable white */
+      input::placeholder {
+        color: rgba(255, 255, 255, 0.6);
+      }
+
+      /* When you click inside to type, it glows cyan! */
+      input:focus {
+        border-color: #00ffcc;
+        box-shadow: 0 0 15px rgba(0, 255, 204, 0.6);
+      }
+
+      /* 6. The dynamic text that changes at the bottom */
+      #dynamicText {
+        color: #ff007f; /* Neon Pink */
+        font-size: 28px;
+        font-weight: bold;
+        text-transform: uppercase;
+        text-shadow: 0 0 10px rgba(255, 0, 127, 0.6);
+      }
+    </style>
+  </head>
+  <body>
+    <!-- The Frosted Glass Container wrapping everything! -->
+    <div class="glass-box">
+      <div class="glow-text">Hello World</div>
+      <!-- Line 1 -->
+      <p>Good Morning</p>
+      <!-- Line 2 -->
+      <p>Stay Strong</p>
+      <!-- Line 3 -->
+      <p>Keep Going</p>
+      <!-- Line 4 -->
+      <p>Think Big</p>
+      <!-- Line 5 -->
+
+      <!-- The side-by-side container for the picture and input box -->
+      <div class="input-group">
+        <!-- The beautiful picture next to the section where you add a line -->
+        <img src="./cool_icon.png?v=1" class="icon" />
+
+        <!-- Line 6 (The Input Box) -->
+        <input
+          type="text"
+          id="textInput"
+          placeholder="Type magic words..."
+          oninput="changeText()"
+        />
+      </div>
+
+      <!-- Line 7 (The dynamically changing text at the bottom) -->
+      <p id="dynamicText">Change Me</p>
+    </div>
+
+    <!-- The exact same logic script from your original file -->
+    <script>
+      function changeText() {
+        document.getElementById("dynamicText").textContent =
+          document.getElementById("textInput").value;
+      }
+    </script>
+  </body>
+</html>

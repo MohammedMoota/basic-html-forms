@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- Favicon Links for Browser Tab and Tab Bar Rendering -->
+    <link rel="icon" type="image/png" href="store_favicon_1773304259464.png" />
+    <link rel="apple-touch-icon" href="store_favicon_1773304259464.png" />
+    <!-- 1. Essential Meta Tags & Encoding -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <!-- Defines the theme color for mobile browser framing -->
+    <meta name="theme-color" content="#4fc08d" />
+
+    <!-- 2. Primary SEO Requirements -->
+    <!-- Optimal title length: 50-60 characters -->
+    <title>Store Inventory Manager | Vue.js List Tracking App</title>
+    <!-- Optimal description length: 150-160 characters. Encourages click-through -->
+    <meta name="description" content="A lightning-fast, interactive store inventory manager built with Vue 3. Easily add, track, and remove items from your grocery or professional inventory list." />
+    <!-- While Google largely ignores keywords, 'keywords' remains useful for smaller search engines -->
+    <meta name="keywords" content="store inventory, grocery list app, vue 3 application, inventory management, simple checklist, interactive to-do list" />
+    <meta name="author" content="Your Name / Bitab Digital" />
+
+    <!-- 3. Crawler and Indexing Instructions -->
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="googlebot" content="index, follow" />
+    <meta name="bingbot" content="index, follow" />
+
+    <!-- 4. Canonical Link (Crucial to prevent "Duplicate Content" penalties if deployed on multiple URLs) -->
+    <!-- REPLACE THIS with your exact production URL once deployed -->
+    <link rel="canonical" href="https://www.yourdomain.com/store-inventory" />
+
+    <!-- 5. Open Graph / Facebook / LinkedIn (Controls how links look when pasted in social media) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://www.yourdomain.com/store-inventory" />
+    <meta property="og:site_name" content="Vue.js Inventory Tracker" />
+    <meta property="og:title" content="Store Inventory Manager | Vue.js List Tracking App" />
+    <meta property="og:description" content="A lightning-fast, interactive store inventory manager built with Vue 3. Easily add, track, and remove items from your list." />
+    <!-- ALWAYS provide an absolute URL for OG Images (1200x630 pixels is optimal) -->
+    <meta property="og:image" content="https://www.yourdomain.com/assets/og-image.jpg" />
+    <meta property="og:image:alt" content="Preview of the Store Inventory Viewer" />
+
+    <!-- 6. Twitter Card Tags -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://www.yourdomain.com/store-inventory" />
+    <meta name="twitter:title" content="Store Inventory Manager | Vue.js List Tracking App" />
+    <meta name="twitter:description" content="A lightning-fast, interactive store inventory manager built with Vue 3. Easily add, track, and remove items from your list." />
+    <meta name="twitter:image" content="https://www.yourdomain.com/assets/twitter-image.jpg" />
+    <!-- If you have a Twitter account, add it here for attribution: -->
+    <!-- <meta name="twitter:creator" content="@YourTwitterHandle" /> -->
+
+    <!-- 7. Structured Data (JSON-LD) -->
+    <!-- Extremely valuable for Google "Rich Snippets" -- explicitly tells Google what this software calculates -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Store Inventory Manager",
+      "description": "An interactive web-based inventory list that enables users to quickly add and organize their personal or business grocery items.",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "creator": {
+        "@type": "Organization",
+        "name": "Bitab Digital"
+      }
+    }
+    </script>
+    
+    <!-- / End professional SEO setup. -->
+
+    <!-- Vue 3 CDN -->
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js" defer></script>
+
+    <!-- Pure CSS -->
+    <style>
+      body {
+        font-family: sans-serif;
+        padding: 20px;
+        max-width: 600px;
+        margin: 0 auto;
+      }
+      .delete-btn {
+        color: white;
+        background-color: red;
+        border: none;
+        padding: 5px 10px;
+        margin-left: 10px;
+        cursor: pointer;
+      }
+      .add-btn {
+        color: white;
+        background-color: green;
+        border: none;
+        padding: 5px 15px;
+        cursor: pointer;
+      }
+      ul {
+        padding-left: 0;
+        list-style-type: none;
+      }
+      li {
+        margin-bottom: 10px;
+      }
+      .add-section {
+        margin-top: 20px;
+        padding-top: 10px;
+        border-top: 1px solid #ccc;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Main Vue App Container -->
+    <div id="app">
+      <header>
+        <h1>Store Inventory</h1>
+      </header>
+
+      <main>
+        <!-- Item List Section -->
+        <section>
+          <ul>
+            <li v-for="(item, index) in items" :key="index">
+              {{ item }}
+              <button class="delete-btn" @click="removeItem(index)">
+                Delete
+              </button>
+            </li>
+          </ul>
+        </section>
+
+        <!-- Add New Item Section -->
+        <section class="add-section">
+          <label for="newItem">Add Item: </label>
+          <input
+            type="text"
+            id="newItem"
+            v-model="newItem"
+            @keyup.enter="addItem"
+            placeholder="Enter item name"
+          />
+          <button class="add-btn" @click="addItem">Add</button>
+        </section>
+      </main>
+    </div>
+
+    <!-- Wait until DOM loads to mount Vue -->
+    <script>
+      document.addEventListener('DOMContentLoaded', () => {
+        const app = Vue.createApp({
+          data() {
+            return {
+              newItem: "",
+              // Initial list of items
+              items: ["Apples", "Bananas", "Oranges", "Milk", "Bread"],
+            };
+          },
+          methods: {
+            // Adds a new item to the array
+            addItem() {
+              if (this.newItem.trim() !== "") {
+                this.items.push(this.newItem);
+                this.newItem = "";
+              }
+            },
+            // Removes an item from the array based on its index
+            removeItem(index) {
+              this.items.splice(index, 1);
+            },
+          },
+        });
+
+        app.mount("#app");
+      });
+    </script>
+  </body>
+</html>
